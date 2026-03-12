@@ -1,0 +1,42 @@
+# configs/config.yaml
+
+# Path to your Dataset folder
+data_path: "dataset_path/"
+batch_size: 64
+epochs: 50
+lr: 0.5e-4
+weight_decay: 1e-5
+patience: 10
+
+device: "cpu"
+seed: 42
+
+test_split: 0.3
+val_split: 0.2
+
+num_classes: 5
+shared_hidden_dim: 32
+
+output_layer: "linear"  # options: linear, clm
+loss_function: "triangular"  # options: triangular, beta, wk, binomial, sb, obdecoc, exponential, hybrid
+
+model_save_path: "mtmvo_model.pth"
+log_path: "mtmvo.log"
+metrics_excel_path: "results/test_metrics.xlsx"
+export_dir: "exported_dataset"
+# # Views must match your feature‐split code in dataset.py
+# view_dims:
+#   view1: 60
+#   view2: 60
+#   view3: 7
+#   view4: 6
+
+tasks:
+  - task1
+  - task2
+  - task3
+  - task4
+  - task5
+  - task6
+  
+  
