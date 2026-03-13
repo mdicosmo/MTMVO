@@ -175,6 +175,43 @@ To exclude the ordinal branch please use :
 - change dataloader.py to dataloader_single.py and within dataloader_single.py uncomment #single view single task 
 - update model.py uncomment #single view single task  
 
+---
+
+## Baselines
+
+The `baselines/` folder contains scripts for training and evaluating XGBoost baseline used for comparison with MTMVO.
+
+XGBoost classifiers are trained independently for each task using the same train/test splits as MTMVO, enabling fair comparison.
+
+**Setup:** Copy the baseline scripts to the main directory before running:
+```bash
+cp baselines/XGBoost_baseline.py .
+cp baselines/aggregate_XGB-CM_featIMP.py .
+```
+
+**Usage:**
+```bash
+# Train XGBoost baseline
+python XGBoost_baseline.py --config configs/config_xgb.yaml
+
+# Aggregate results from multiple runs
+python CM_featIMP.py --input_dir results/xgb --output_file results/xgb_summary.xlsx
+```
+
+**Configuration:** Create `configs/config_XGB.yaml` with the following structure:
+```yaml
+data_path: "data/"
+num_classes: 5
+n_estimators: 100
+max_depth: 6
+lr: 0.1
+sub_sample: 0.8
+colsample_bytree: 0.8
+seed: 42
+val_split: 0.2
+test_split: 0.3
+metrics_excel_path: "results/xgb/metrics.xlsx"
+```
 
 ## Data Format
 
@@ -193,6 +230,7 @@ dataset/
 ```
 
 Each CSV should include an `IdAna` column for patient/sample IDs. The label file `Y.csv` must contain an `ordinal_class` column with integer class labels.
+
 
 ## Citation
 
