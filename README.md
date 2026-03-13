@@ -17,8 +17,7 @@ The project is organized into modular scripts, each with a specific responsibili
 ```
 .
 ├── configs/
-│   └── configA.yaml          # Hyperparameters for dataset A
-    └── ...
+│   └── configA.yaml          # Hyperparameters for dataset A (as example)
 ├── data/
 │   └── datasetA/ 			  # Example dataset directory: refer to dataset readme within this folder 
 │       ├── task1/
