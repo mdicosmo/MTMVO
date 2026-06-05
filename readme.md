@@ -231,6 +231,45 @@ dataset/
 
 Each CSV should include an `IdAna` column for patient/sample IDs. The label file `Y.csv` must contain an `ordinal_class` column with integer class labels.
 
+---
+ 
+## Results
+ 
+Results are averaged across 20 independent runs with different random seeds. All metrics are task-averaged. ↓ = lower is better, ↑ = higher is better.
+ 
+### Dataset B — MIMIC-III Critical Care (publicly reproducible)
+ 
+Dataset B is publicly available and can be reproduced by running the preprocessing script followed by the sweep and aggregation pipeline.
+ 
+**Step 1 — Preprocess MIMIC-III:**
+```bash
+python mimic_preprocessing.py --mimic_path data/mimic-iii/ --output_path data/datasetB/
+```
+ 
+**Step 2 — Run the hyperparameter sweep:**
+```bash
+python sweep_hyps.py --config configs/configB.yaml --output_dir results/datasetB/
+```
+ 
+**Step 3 — Aggregate results:**
+```bash
+python aggregate_metrics.py --input_dir results/datasetB/ --output_file results/datasetB/summary.xlsx
+```
+
+ The table below reports mean results over 20 runs for MTMVO variants and baselines on Dataset B.
+ 
+| Method | Loss | Output | MAE ↓ | AMAE ↓ | ACC@1 ↑ | QWK ↑ | BA ↑ | MinSens ↑ | GMSEC ↑ |
+|--------|------|--------|--------|---------|---------|-------|------|-----------|---------|
+| **MTMVO** | Triangular | Linear | **0.388** | **0.256** | 0.988 | 0.801 | **0.756** | 0.624 | 0.835 |
+| **MTMVO** | Beta | Linear | 0.719 | 0.345 | 0.972 | 0.739 | 0.677 | 0.294 | 0.906 |
+| **MTMVO** | Binomial | Linear | 1.437 | 0.612 | 0.747 | 0.557 | 0.547 | 0.000 | **0.915** |
+| **MTMVO** | Exponential | Linear | 1.754 | 0.891 | 0.590 | 0.393 | 0.461 | 0.000 | 0.626 |
+| **MTMVO** | CE | CLM | **0.381** | 0.277 | 0.984 | 0.804 | 0.743 | **0.649** | 0.795 |
+| **MTMVO** | QWK | CLM | 0.499 | 0.303 | **0.990** | 0.824 | 0.710 | 0.516 | 0.741 |
+| DL | CE | Linear | 0.640 | 0.357 | 0.985 | 0.801 | 0.665 | 0.397 | 0.646 |
+| XGBoost | — | — | 0.610 | 0.325 | 0.986 | **0.831** | 0.694 | 0.408 | 0.711 |
+  
+---
 
 ## Citation
 
